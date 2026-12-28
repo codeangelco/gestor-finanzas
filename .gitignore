@@ -1,0 +1,4 @@
+.sopa/
+*.db
+.env
+__pycache__/
