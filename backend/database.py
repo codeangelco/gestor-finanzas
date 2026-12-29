@@ -28,14 +28,14 @@ db_connection.execute("""
 
 db_connection.execute("""
     CREATE TABLE IF NOT EXISTS movimiento(
-        id INTEGER PRIMARY KEY,
-        usuario_id INTEGER NOT NULL,
-        categoria_id INTEGER NOT NULL,
+        id              INTEGER PRIMARY KEY,
+        usuario_id      INTEGER NOT NULL,
+        categoria_id    INTEGER NOT NULL,
         tipo_movimiento TEXT NOT NULL CHECK (tipo_movimiento IN ('ingreso','gasto')),
-        valor INTEGER NOT NULL CHECK (valor > 0),
-        fecha TEXT NOT NULL DEFAULT CURRENT_DATE,
-        nombre TEXT NOT NULL,
-        detalle TEXT,
+        valor           INTEGER NOT NULL CHECK (valor > 0),
+        fecha           TEXT NOT NULL DEFAULT CURRENT_DATE,
+        nombre          TEXT NOT NULL,
+        detalle         TEXT,
         FOREIGN KEY (usuario_id) REFERENCES usuario(id),
         FOREIGN KEY (categoria_id) REFERENCES categoria(id)
     )
