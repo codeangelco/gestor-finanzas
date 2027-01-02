@@ -1,9 +1,10 @@
 import sqlite3 as sql
 from datetime import date
+from crud import borrar_categoria
 
 db_connection = sql.connect("finanzas.db")
 db_connection.execute("PRAGMA foreign_keys = ON")
-
+db_connection.commit()
 
 
 def editar_categoria(usuario_id):
@@ -442,11 +443,12 @@ def menu():
         print("7. Editar movimiento de un usuario")
         print("8. Editar categoria de un usuario")
         print("9. Crear categoria de un usuario")
-        print("10. Salir")
+        print("10. Borrar categoria de un usuario")
+        print("11. Salir")
         opcion = leer_numero_entero_positivo(
             "Selecciona una opción: ",
             "Y que sea un numero entre el numero de opciones.",
-            10)
+            11)
         if opcion == 1:
             ingresar_usuario()
         elif opcion == 2:
@@ -507,6 +509,20 @@ def menu():
                 cantidad_usuarios())
             crear_categoria(usuario_id)
         elif opcion == 10:
+            if not cantidad_usuarios():
+                print("\n\tNo hay usuarios.")
+                continue
+            usuario_id = leer_numero_entero_positivo(
+                "Ingresa el ID del usuario: ",
+                "Y que sea un numero entre los ID de los usuarios registrados.",
+                cantidad_usuarios())
+            obtener_categorias(usuario_id)
+            categoria_id = leer_numero_entero_positivo("Ingresa el ID de la categoria a borrar: ")
+            if borrar_categoria(db_connection, usuario_id, categoria_id):
+                print("Categoria borrada correctamente.")
+            else:
+                print("No se pudo borrar la categoria, puede que no exista o sea inborrable.")
+        elif opcion == 11:
             print("Saliendo del programa...")
             break
 
