@@ -9,8 +9,8 @@ db_connection.execute("""
         correo          TEXT NOT NULL UNIQUE,
         password_hash   TEXT NOT NULL,
         fecha_creacion  TEXT NOT NULL DEFAULT CURRENT_DATE,
-        pais            TEXT,
-        moneda          TEXT NOT NULL
+        moneda          TEXT NOT NULL,
+        pais            TEXT
     )
 """)
 
@@ -19,8 +19,8 @@ db_connection.execute("""
         id              INTEGER PRIMARY KEY,
         usuario_id      INTEGER NOT NULL,
         nombre          TEXT NOT NULL,
-        color           TEXT,
         tipo            TEXT CHECK (tipo IN ('ingreso', 'gasto')),
+        color           TEXT,
         inborrable      INTEGER NOT NULL CHECK (inborrable IN (0, 1)) DEFAULT 0,
         FOREIGN KEY (usuario_id) REFERENCES usuario(id)
     )
@@ -30,8 +30,8 @@ db_connection.execute("""
     CREATE TABLE IF NOT EXISTS movimiento(
         id              INTEGER PRIMARY KEY,
         usuario_id      INTEGER NOT NULL,
-        categoria_id    INTEGER NOT NULL,
         tipo_movimiento TEXT NOT NULL CHECK (tipo_movimiento IN ('ingreso','gasto')),
+        categoria_id    INTEGER NOT NULL,
         valor           INTEGER NOT NULL CHECK (valor > 0),
         fecha           TEXT NOT NULL DEFAULT CURRENT_DATE,
         nombre          TEXT NOT NULL,
